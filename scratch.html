@@ -2,17 +2,120 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My Page</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cruiser Woodbury</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Hi, I'm Cruiser</h1>
-  <img src="thumbnail.jpg" alt="Photo of Cruiser" width="200">
-  <p>I'm studying Construction Management at BYU.</p>
-  <p><a href="#projects">Jump to my projects</a></p>
-  <p><a href="roofing-estimator.html">Try my roofing estimator</a></p>
 
-  <h2 id="projects">Projects</h2>
-  <p>Emergency roofing work on the Emerald Coast and my roofing cost estimator.</p>
+  <div class="navbar">
+    <span class="logo">CW</span>
+    <div class="links">
+      <a href="#top">Home</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#projects">Projects</a>
+      <a href="resume.html">Résumé</a>
+    </div>
+  </div>
+
+  <div class="hero" id="top">
+    <img class="headshot" src="thumbnail.jpg" alt="Photo of Cruiser">
+    <p class="eyebrow">CONSTRUCTION MANAGEMENT &middot; BYU</p>
+    <h1>Cruiser Woodbury</h1>
+    <p class="tagline">I lead storm recovery, run crews, and turn rough jobs into finished projects.</p>
+    <div class="buttons">
+      <a class="button" href="roofing-estimator.html">Try my roofing estimator</a>
+      <a class="button outline" href="resume.html">View résumé</a>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><span class="count" data-target="130">0</span><span class="unit">K+</span><p>in recurring annual revenue sold and recruited</p></div>
+    <div class="stat"><span class="count" data-target="65">0</span><span class="unit">+</span><p>hours a week in a performance-driven role</p></div>
+    <div class="stat"><span class="count" data-target="350">0</span><span class="unit">M</span><p>in client assets researched</p></div>
+    <div class="stat"><span class="count" data-target="2">0</span><span class="unit"> yrs</span><p>leading and training in Spanish</p></div>
+  </div>
+
+  <div class="section reveal" id="about">
+    <h2>About Me</h2>
+    <p>I'm studying Construction and Facilities Management at BYU with a minor in Business. I've led hurricane-response work on the Emerald Coast, managed crews and insurance adjusters, and trained teams in a second language. I like jobs where speed, quality, and people all matter.</p>
+  </div>
+
+  <div class="section reveal" id="work">
+    <h2>What I Do</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Storm Recovery</h3>
+        <p>Roof repairs, emergency tarping, board-ups, and debris cleanup after Hurricane Isaias.</p>
+      </div>
+      <div class="card">
+        <h3>Project Management</h3>
+        <p>Coordinating crews and insurance adjusters to deliver jobs on schedule and to standard.</p>
+      </div>
+      <div class="card">
+        <h3>Surveying and Estimating</h3>
+        <p>Drone surveying, Revit modeling, Bluebeam, and cost estimating for real projects.</p>
+      </div>
+      <div class="card">
+        <h3>Bilingual Leadership</h3>
+        <p>Fluent in Spanish. I've trained teams and built relationships with families and clients.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section reveal" id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+      <div class="tile"><span>Storm recovery</span></div>
+      <div class="tile"><span>On the roof</span></div>
+      <div class="tile"><span>Drone surveying</span></div>
+    </div>
+  </div>
+
+  <div class="section reveal" id="projects">
+    <h2>Projects</h2>
+    <p>My roofing cost estimator turns roof size, pitch, and material into a rough cost range, with an emergency mode for storm jobs.</p>
+    <a class="button" href="roofing-estimator.html">Open the estimator</a>
+    <div class="video-wrap">
+      <iframe src="https://www.youtube.com/embed/J-62X1iM8A4" title="YouTube video" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Let's talk: <a href="mailto:cadeisstriving@gmail.com">cadeisstriving@gmail.com</a></p>
+    <p>&copy; 2026 Cruiser Woodbury</p>
+  </div>
+
+  <script>
+    var items = document.querySelectorAll(".reveal");
+    var revealObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("show"); }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { revealObserver.observe(el); });
+
+    var counters = document.querySelectorAll(".count");
+    var counterObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        var el = entry.target;
+        var target = Number(el.getAttribute("data-target"));
+        var current = 0;
+        var step = Math.max(1, Math.ceil(target / 60));
+        var timer = setInterval(function () {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = current;
+        }, 25);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { counterObserver.observe(el); });
+  </script>
+
 </body>
 </html>
