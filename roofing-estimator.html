@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roofing Cost Estimator</title>
+<style>
+  :root {
+    --navy: #1f3a5f;
+    --orange: #e07a1f;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #222;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { color: var(--navy); margin: 0 0 4px; }
+  .sub { color: #555; margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--navy); }
+  label { display: block; font-weight: bold; margin: 10px 0 4px; font-size: 0.9rem; }
+  input, select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+  .toggle { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .toggle input { width: auto; }
+  .toggle label { margin: 0; }
+  .results { margin-top: 16px; border-left: 6px solid var(--orange); }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 6px 0; border-bottom: 1px solid #eee; }
+  td:last-child { text-align: right; font-weight: bold; }
+  .total td { border-bottom: none; font-size: 1.2rem; color: var(--navy); padding-top: 12px; }
+  .range { font-size: 1.5rem; color: var(--orange); font-weight: bold; text-align: center; margin: 8px 0 0; }
+  .note { font-size: 0.8rem; color: #666; margin-top: 12px; }
+  .badge {
+    display: inline-block; background: var(--orange); color: #fff;
+    padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; margin-left: 6px;
+    vertical-align: middle;
+  }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Roofing Cost Estimator <span id="rushBadge" class="badge hidden">EMERGENCY</span></h1>
+  <p class="sub">Quick rough estimate for roof repair or replacement. All prices are editable.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. The Roof</h2>
+      <label for="area">Roof footprint (sq ft, as seen from above)</label>
+      <input type="number" id="area" value="2000" min="0">
+
+      <label for="pitch">Pitch (rise per 12 inches)</label>
+      <select id="pitch">
+        <option value="2">2/12 (nearly flat)</option>
+        <option value="4">4/12</option>
+        <option value="6" selected>6/12</option>
+        <option value="8">8/12</option>
+        <option value="10">10/12</option>
+        <option value="12">12/12 (steep)</option>
+      </select>
+
+      <label for="material">Material</label>
+      <select id="material">
+        <option value="shingle">Asphalt shingles</option>
+        <option value="metal">Metal panels</option>
+        <option value="tile">Tile</option>
+      </select>
+
+      <label for="waste">Waste allowance (%)</label>
+      <input type="number" id="waste" value="10" min="0" max="50">
+    </div>
+
+    <div class="card">
+      <h2>2. The Prices <small>(edit these)</small></h2>
+      <label for="matPrice">Material cost ($ per square)</label>
+      <input type="number" id="matPrice" value="110" min="0">
+
+      <label for="laborPrice">Labor cost ($ per square)</label>
+      <input type="number" id="laborPrice" value="180" min="0">
+
+      <div class="toggle">
+        <input type="checkbox" id="rush">
+        <label for="rush">Emergency job (storm damage / rush)</label>
+      </div>
+
+      <label for="rushMult">Emergency labor multiplier</label>
+      <input type="number" id="rushMult" value="1.5" min="1" step="0.1">
+
+      <label for="tarp">Add emergency tarping ($ flat)</label>
+      <input type="number" id="tarp" value="0" min="0">
+    </div>
+  </div>
+
+  <div class="card results">
+    <h2>Estimate</h2>
+    <table>
+      <tr><td>Pitch factor</td><td id="oFactor"></td></tr>
+      <tr><td>Actual roof area (with pitch)</td><td id="oArea"></td></tr>
+      <tr><td>Squares to order (incl. waste)</td><td id="oSquares"></td></tr>
+      <tr><td>Material cost</td><td id="oMat"></td></tr>
+      <tr><td>Labor cost</td><td id="oLabor"></td></tr>
+      <tr><td>Tarping</td><td id="oTarp"></td></tr>
+      <tr class="total"><td>Best guess total</td><td id="oTotal"></td></tr>
+    </table>
+    <p class="range" id="oRange"></p>
+    <p class="note">1 "square" = 100 sq ft of roof. Range is about -15% / +20% because real bids vary
+      by region, tear-off, decking repairs, and permits. This is a rough estimate, not a bid.</p>
+  </div>
+</div>
+
+<script>
+  // Default prices per square for each material (rough starting points - user can edit)
+  var defaults = {
+    shingle: { mat: 110, labor: 180 },
+    metal:   { mat: 350, labor: 300 },
+    tile:    { mat: 450, labor: 400 }
+  };
+
+  var ids = ["area", "pitch", "material", "waste", "matPrice", "laborPrice", "rush", "rushMult", "tarp"];
+  var el = {};
+  ids.forEach(function (id) { el[id] = document.getElementById(id); });
+
+  function money(n) {
+    return "$" + Math.round(n).toLocaleString("en-US");
+  }
+
+  function num(input) {
+    var v = parseFloat(input.value);
+    return isNaN(v) ? 0 : v;
+  }
+
+  function calculate() {
+    var footprint = num(el.area);
+    var rise = num(el.pitch);
+    var waste = num(el.waste) / 100;
+
+    // Pitch factor: converts flat footprint into real sloped roof area
+    var factor = Math.sqrt(1 + Math.pow(rise / 12, 2));
+    var roofArea = footprint * factor;
+    var squares = (roofArea / 100) * (1 + waste);
+
+    var matCost = squares * num(el.matPrice);
+    var laborRate = num(el.laborPrice);
+    if (el.rush.checked) { laborRate = laborRate * num(el.rushMult); }
+    // Labor is based on installed area, not waste
+    var laborCost = (roofArea / 100) * laborRate;
+    var tarp = num(el.tarp);
+
+    var total = matCost + laborCost + tarp;
+
+    document.getElementById("oFactor").textContent = factor.toFixed(3);
+    document.getElementById("oArea").textContent = Math.round(roofArea).toLocaleString("en-US") + " sq ft";
+    document.getElementById("oSquares").textContent = squares.toFixed(1);
+    document.getElementById("oMat").textContent = money(matCost);
+    document.getElementById("oLabor").textContent = money(laborCost);
+    document.getElementById("oTarp").textContent = money(tarp);
+    document.getElementById("oTotal").textContent = money(total);
+    document.getElementById("oRange").textContent = money(total * 0.85) + "  to  " + money(total * 1.2);
+
+    document.getElementById("rushBadge").classList.toggle("hidden", !el.rush.checked);
+  }
+
+  // When material changes, load that material's default prices
+  el.material.addEventListener("change", function () {
+    var d = defaults[el.material.value];
+    el.matPrice.value = d.mat;
+    el.laborPrice.value = d.labor;
+    calculate();
+  });
+
+  ids.forEach(function (id) {
+    el[id].addEventListener("input", calculate);
+    el[id].addEventListener("change", calculate);
+  });
+
+  calculate();
+</script>
+</body>
+</html>
