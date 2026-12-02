@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cruiser Woodbury</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="topbar" id="topbar">
+    <button class="menu-btn" id="menuBtn">Menu</button>
+    <a class="brand" href="#top">Cruiser Woodbury</a>
+    <a class="cta" href="roofing-estimator.html">Estimator</a>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <button class="close-btn" id="closeBtn">Close &times;</button>
+    <a href="index.html">Home</a>
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#showreel">Showreel</a>
+    <a href="resume.html">Résumé</a>
+    <a href="roofing-estimator.html">Roofing Estimator</a>
+  </div>
+
+  <div class="hero" id="top">
+    <p class="eyebrow">Cruiser Woodbury</p>
+    <h1>Built for<br>the storm.</h1>
+    <p class="hero-text">Construction management student. Storm recovery project manager. Jobs finished right.</p>
+    <a class="btn" href="#work">Discover more</a>
+  </div>
+
+  <div class="light" id="about">
+    <div class="wrap about-grid">
+      <div>
+        <p class="label">About</p>
+        <p class="statement">I lead crews, work with insurance adjusters, and turn rough jobs into finished projects.</p>
+        <p class="body-text">I'm studying Construction and Facilities Management at BYU with a minor in Business. I've led hurricane-response work on the Emerald Coast and trained teams in Spanish. I like work where speed, quality, and people all matter.</p>
+      </div>
+      <img class="portrait" src="thumbnail.jpg" alt="Photo of Cruiser">
+    </div>
+
+    <div class="wrap stats">
+      <div class="stat"><span class="count" data-target="130">0</span><span class="unit">K+</span><p>Recurring annual revenue sold and recruited</p></div>
+      <div class="stat"><span class="count" data-target="65">0</span><span class="unit">+</span><p>Hours a week in a performance-driven role</p></div>
+      <div class="stat"><span class="count" data-target="350">0</span><span class="unit">M</span><p>Client assets researched</p></div>
+      <div class="stat"><span class="count" data-target="2">0</span><span class="unit"> yrs</span><p>Training and leading in Spanish</p></div>
+    </div>
+  </div>
+
+  <div class="grey" id="work">
+    <div class="wrap">
+      <p class="label">Featured</p>
+      <h2>Work</h2>
+      <div class="cards">
+        <a class="card" href="roofing-estimator.html">
+          <div class="card-img"></div>
+          <p class="card-label">Tool</p>
+          <p class="card-title">Roofing Cost Estimator</p>
+          <span class="card-link">Discover more &rarr;</span>
+        </a>
+        <a class="card" href="resume.html">
+          <div class="card-img alt"></div>
+          <p class="card-label">Experience</p>
+          <p class="card-title">Résumé</p>
+          <span class="card-link">Discover more &rarr;</span>
+        </a>
+        <a class="card" href="#showreel">
+          <div class="card-img alt2"></div>
+          <p class="card-label">Video</p>
+          <p class="card-title">Showreel</p>
+          <span class="card-link">Discover more &darr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="dark" id="gallery">
+    <div class="wrap">
+      <p class="label">Photos</p>
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <div class="tile big photo"><img src="storm-tarp.jpg" alt="Emergency tarp on a storm-damaged roof with a crew member in the yard"><span>Storm Recovery</span></div>
+        <div class="tile photo"><img src="on-the-roof.jpg" alt="Selfie on a roof overlooking the water with a crew member working"><span>On the Roof</span></div>
+        <div class="tile photo"><img src="roof-repair.jpg" alt="New roofing underlayment going down next to a blue tarp"><span>Roof Repair</span></div>
+        <div class="tile photo"><img class="top" src="fire-damage-1.jpg" alt="Fire-damaged bedroom with the roof burned open"><span>Fire Damage</span></div>
+        <div class="tile photo"><img class="top" src="fire-damage-2.jpg" alt="Fire-damaged room with exposed insulation and burned framing"><span>Interior Damage</span></div>
+        <div class="tile photo last"><img class="top" src="the-crew.jpg" alt="Selfie on a roof with a crew member on the ground below next to a blue tarp"><span>The Crew</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dark" id="showreel">
+    <div class="wrap">
+      <p class="label">Video</p>
+      <h2>Showreel</h2>
+      <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/J-62X1iM8A4" title="Showreel video" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <p>&copy; 2026 Cruiser Woodbury &middot; <a href="index.html">Back to professional site</a></p>
+  </div>
+
+  <script>
+    var topbar = document.getElementById("topbar");
+    var overlay = document.getElementById("overlay");
+
+    document.getElementById("menuBtn").addEventListener("click", function () {
+      overlay.classList.add("open");
+    });
+    document.getElementById("closeBtn").addEventListener("click", function () {
+      overlay.classList.remove("open");
+    });
+    overlay.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        overlay.classList.remove("open");
+      });
+    });
+
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 60) {
+        topbar.classList.add("solid");
+      } else {
+        topbar.classList.remove("solid");
+      }
+    });
+
+    var counters = document.querySelectorAll(".count");
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) { return; }
+        var el = entry.target;
+        var target = Number(el.getAttribute("data-target"));
+        var current = 0;
+        var step = Math.max(1, Math.ceil(target / 60));
+        var timer = setInterval(function () {
+          current += step;
+          if (current >= target) { current = target; clearInterval(timer); }
+          el.textContent = current;
+        }, 25);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(function (el) { obs.observe(el); });
+  </script>
+
+</body>
+</html>
